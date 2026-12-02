@@ -4,20 +4,42 @@ import Autoplay from 'embla-carousel-autoplay'
 import emblaCarouselVue from 'embla-carousel-vue'
 import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures'
 
-defineProps<{ list: ArticleProps[] }>()
+const props = withDefaults(defineProps<{
+	list: ArticleProps[]
+	title?: string
+	align?: 'start' | 'center'
+}>(), {
+	title: '精选文章',
+	align: 'center',
+})
 
 const appConfig = useAppConfig()
 const compConf = computed(() => appConfig.component.slide)
 
 // @keep-sorted
 const [carouselEl, carouselApi] = emblaCarouselVue({
-	containScroll: false,
+	align: props.align,
+	containScroll: props.align === 'start' ? 'trimSnaps' : false,
 	loop: true,
 	skipSnaps: true,
 }, [
 	Autoplay({ stopOnInteraction: false, stopOnMouseEnter: true }),
 	WheelGesturesPlugin(),
 ])
+
+const canPrev = ref(false)
+const canNext = ref(false)
+
+watch(carouselApi, (api, _, onCleanup) => {
+	function updateControls() {
+		canPrev.value = api?.canScrollPrev() ?? false
+		canNext.value = api?.canScrollNext() ?? false
+	}
+
+	updateControls()
+	api?.on('select', updateControls).on('reInit', updateControls)
+	onCleanup(() => api?.off('select', updateControls).off('reInit', updateControls))
+})
 
 // 鼠标横向滚动 / Shift + 纵向滚轮事件
 useEventListener(carouselEl, 'wheel', (e) => {
@@ -31,8 +53,10 @@ useEventListener(carouselEl, 'wheel', (e) => {
 <template>
 <div class="z-slide">
 	<div class="z-slide-header">
-		<span class="title text-creative">精选文章</span>
-		<div class="at-slide-hover">
+		<h2 class="title text-creative">
+			{{ title }}
+		</h2>
+		<div v-if="canPrev || canNext" class="at-slide-hover">
 			<Icon name="tabler:mouse" />
 			按住 Shift 横向滚动
 		</div>
@@ -63,18 +87,20 @@ useEventListener(carouselEl, 'wheel', (e) => {
 		</div>
 
 		<ZButton
+			v-if="canPrev || canNext"
+			:disabled="!canPrev"
 			class="carousel-action prev at-slide-hover"
 			aria-label="上一页"
 			icon="tabler:chevron-left"
-			tabindex="-1"
 			@click="carouselApi?.scrollPrev()"
 		/>
 
 		<ZButton
+			v-if="canPrev || canNext"
+			:disabled="!canNext"
 			class="carousel-action next at-slide-hover"
 			aria-label="下一页"
 			icon="tabler:chevron-right"
-			tabindex="-1"
 			@click="carouselApi?.scrollNext()"
 		/>
 	</div>

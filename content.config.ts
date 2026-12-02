@@ -56,8 +56,20 @@ const articleSchema = z.object({
 }) satisfies z.ZodType<ArticleSchema>
 
 export const collections = {
+	projects: defineCollection({
+		source: 'projects/*.md',
+		type: 'page',
+		schema: z.object({
+			date: z.string().optional(),
+			updated: z.string().optional(),
+			categories: z.array(z.string()).min(1).default([blogConfig.defaultCategory]),
+			featured: z.boolean().default(false),
+			tags: z.array(z.string()).default([]),
+			image: z.string().optional(),
+		}),
+	}),
 	content: defineCollection({
-		source: '**',
+		source: { include: '**', exclude: ['projects/**'] },
 		type: 'page',
 		schema: articleSchema.extend({
 			sitemap: defineSitemapSchema({

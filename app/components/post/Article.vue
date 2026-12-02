@@ -42,6 +42,7 @@ const showAllDate = isTimeDiffSignificant(props.date, props.updated)
 				{{ formatNumber(readingTime?.words) }}字
 			</span>
 		</div>
+		<slot name="tags" />
 	</article>
 </UtilLink>
 </template>
