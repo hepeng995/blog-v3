@@ -116,6 +116,7 @@ export default defineAppConfig({
 				{ icon: 'tabler:files', text: '文章', url: '/' },
 				{ icon: 'tabler:folder', text: '项目集', url: '/projects' },
 				{ icon: 'tabler:id', text: '个人简历', url: '/resume' },
+				{ icon: 'tabler:hearts', text: '恋爱空间', url: '/love' },
 				{ icon: 'tabler:link', text: '友链', url: '/link' },
 				{ icon: 'tabler:archive', text: '归档', url: '/archive' },
 			],
