@@ -1,5 +1,14 @@
 <script setup lang="ts">
-import type { TocLink } from '@nuxt/content'
+import type { Toc, TocLink } from '@nuxt/content'
+
+const props = withDefaults(defineProps<{
+	outline?: Toc
+	title?: string
+	showComments?: boolean
+}>(), {
+	title: '文章目录',
+	showComments: true,
+})
 
 const [DefineTemplate, ReuseTemplate] = createReusableTemplate({
 	props: {
@@ -7,7 +16,8 @@ const [DefineTemplate, ReuseTemplate] = createReusableTemplate({
 	},
 })
 
-const { toc } = useArticle()
+const { toc: articleToc } = useArticle()
+const toc = computed(() => props.outline ?? articleToc.value)
 const scrollableEl = useTemplateRef('toc')
 const { tocOffsets, activeHeadingId } = useToc(toc, computed(() => scrollableEl.value?.body))
 
@@ -19,7 +29,7 @@ function hasHeading(tocTree: TocLink, heading?: string): boolean {
 <template>
 <BlogWidget
 	ref="toc"
-	title="文章目录"
+	:title
 	shrink
 	:style="{ minHeight: `clamp(4rem, ${tocOffsets.length}rem, 20rem)` }"
 >
@@ -29,7 +39,7 @@ function hasHeading(tocTree: TocLink, heading?: string): boolean {
 			<Icon name="tabler:arrow-bar-to-up" />
 		</a>
 
-		<a href="#twikoo" aria-label="评论区">
+		<a v-if="showComments" href="#twikoo" aria-label="评论区">
 			<Icon name="tabler:message-dots" />
 		</a>
 	</template>
