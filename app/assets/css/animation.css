@@ -113,12 +113,12 @@
 
 ::view-transition-group(article-body),
 ::view-transition-group(article-navigation),
-::view-transition-new(root),
+:root[data-article-transition]::view-transition-new(root),
 ::view-transition-new(article-navigation) {
 	animation: none;
 }
 
-::view-transition-old(root),
+:root[data-article-transition]::view-transition-old(root),
 ::view-transition-old(article-navigation) {
 	display: none;
 }
@@ -162,6 +162,60 @@
 		animation: content-in var(--motion-fade-duration) ease reverse both;
 		mix-blend-mode: normal;
 		z-index: 1;
+	}
+}
+
+/* 主题切换圆形扩散：捕获快照时禁用常规属性过渡，让新主题从触发点向外平滑展开。 */
+:root[data-theme-transition],
+:root[data-theme-transition] *,
+:root[data-theme-transition] *::before,
+:root[data-theme-transition] *::after {
+	transition: none !important;
+}
+
+:root[data-theme-transition]::view-transition-group(root) {
+	animation: none;
+}
+
+:root[data-theme-transition]::view-transition-old(root),
+:root[data-theme-transition]::view-transition-new(root) {
+	mix-blend-mode: normal;
+}
+
+:root[data-theme-transition]::view-transition-old(root) {
+	animation: none;
+	z-index: 1;
+}
+
+:root[data-theme-transition]::view-transition-new(root) {
+	--theme-feather: clamp(48px, 6vmax, 96px);
+	--theme-outer: calc(var(--theme-progress) * (var(--theme-r, 150vmax) + var(--theme-feather)));
+	--theme-inner: max(0px, calc(var(--theme-outer) - var(--theme-feather)));
+
+	mask-image:
+		radial-gradient(
+			circle at var(--theme-x, 50%) var(--theme-y, 50%),
+			#000 var(--theme-inner),
+			transparent var(--theme-outer)
+		);
+	animation: theme-reveal var(--theme-transition-duration, 0.75s) cubic-bezier(0.45, 0, 0.55, 1) both;
+	mix-blend-mode: normal;
+	z-index: 2;
+}
+
+@property --theme-progress {
+	syntax: "<number>";
+	inherits: false;
+	initial-value: 0;
+}
+
+@keyframes theme-reveal {
+	from {
+		--theme-progress: 0;
+	}
+
+	to {
+		--theme-progress: 1;
 	}
 }
 

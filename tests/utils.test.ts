@@ -1,7 +1,12 @@
 /* eslint-disable test/no-import-node-test -- Use Node's built-in runner without adding a test framework. */
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { parseCssTime } from '../app/utils/anim'
+import {
+	getCircularRevealMetrics,
+	parseCssTime,
+	resolveTargetColorScheme,
+	resolveThemeTransitionOrigin,
+} from '../app/utils/anim'
 import blogConfig from '../blog.config'
 import {
 	getDomain,
@@ -59,4 +64,32 @@ test('app/utils/anim parseCssTime converts s and ms consistently', () => {
 	assert.equal(parseCssTime('0.2s'), 200)
 	assert.equal(parseCssTime('150ms'), 150)
 	assert.equal(parseCssTime(' .5s '), 500)
+})
+
+test('app/utils/anim computes circular reveal metrics, origin fallback, and target color scheme', () => {
+	const metrics = getCircularRevealMetrics({ x: 100, y: 760 }, { width: 1200, height: 800 })
+	assert.equal(metrics.x, 100)
+	assert.equal(metrics.y, 760)
+	assert.equal(metrics.radius, Math.hypot(1100, 760))
+
+	const clamped = getCircularRevealMetrics({ x: -20, y: 900 }, { width: 800, height: 600 })
+	assert.deepEqual(clamped, { x: 0, y: 600, radius: Math.hypot(800, 600) })
+
+	assert.deepEqual(
+		resolveThemeTransitionOrigin({ clientX: 48, clientY: 620 }, { left: 20, top: 600, width: 60, height: 30 }),
+		{ x: 48, y: 620 },
+	)
+	assert.deepEqual(
+		resolveThemeTransitionOrigin({ clientX: 0, clientY: 0 }, { left: 20, top: 600, width: 60, height: 30 }),
+		{ x: 50, y: 615 },
+	)
+	assert.deepEqual(
+		resolveThemeTransitionOrigin({ clientX: 0, clientY: 0 }, undefined, { width: 1000, height: 800 }),
+		{ x: 500, y: 400 },
+	)
+
+	assert.equal(resolveTargetColorScheme('light', true), 'light')
+	assert.equal(resolveTargetColorScheme('dark', false), 'dark')
+	assert.equal(resolveTargetColorScheme('system', true), 'dark')
+	assert.equal(resolveTargetColorScheme('system', false), 'light')
 })

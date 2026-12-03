@@ -41,3 +41,61 @@ export function animateBetweenRects(
 }
 
 export const getFixedDelay = (s: number, fixed = 2) => ({ '--delay': `${s.toFixed(fixed)}s` })
+
+export type ColorSchemeValue = 'light' | 'dark'
+export type ColorModePreference = ColorSchemeValue | 'system'
+
+export interface Point2D {
+	x: number
+	y: number
+}
+
+export interface ViewportSize {
+	width: number
+	height: number
+}
+
+export interface ElementRectLike {
+	left: number
+	top: number
+	width: number
+	height: number
+}
+
+/** 根据触发点坐标与视口尺寸计算覆盖全屏所需的最大扩散半径。 */
+export function getCircularRevealMetrics(origin: Point2D, viewport: ViewportSize) {
+	const x = Math.min(Math.max(origin.x, 0), viewport.width)
+	const y = Math.min(Math.max(origin.y, 0), viewport.height)
+	const radius = Math.hypot(
+		Math.max(x, viewport.width - x),
+		Math.max(y, viewport.height - y),
+	)
+	return { x, y, radius }
+}
+
+/** 优先使用指针点击坐标；键盘激活（0, 0）时回退到按钮中心。 */
+export function resolveThemeTransitionOrigin(
+	event: Pick<MouseEvent, 'clientX' | 'clientY'>,
+	targetRect?: ElementRectLike | null,
+	viewport?: ViewportSize,
+): Point2D {
+	if (event.clientX !== 0 || event.clientY !== 0)
+		return { x: event.clientX, y: event.clientY }
+	if (targetRect && (targetRect.width > 0 || targetRect.height > 0)) {
+		return {
+			x: targetRect.left + targetRect.width / 2,
+			y: targetRect.top + targetRect.height / 2,
+		}
+	}
+	return {
+		x: (viewport?.width ?? 0) / 2,
+		y: (viewport?.height ?? 0) / 2,
+	}
+}
+
+/** 解析用户选择的主题偏好在当前系统设置下实际对应的浅/深色值。 */
+export function resolveTargetColorScheme(preference: ColorModePreference, systemDark: boolean): ColorSchemeValue {
+	if (preference === 'system')
+		return systemDark ? 'dark' : 'light'
+	return preference
+}
