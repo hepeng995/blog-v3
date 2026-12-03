@@ -87,7 +87,7 @@ export default defineNuxtConfig({
 		'/api/stats': { prerender: true, headers: { 'Content-Type': 'application/json' } },
 		'/atom.xml': { prerender: true, headers: { 'Content-Type': 'application/xml' } },
 		'/favicon.ico': { redirect: { to: blogConfig.favicon } },
-		'/subscriptions.opml': { prerender: true, headers: { 'Content-Type': 'application/xml' } },
+		'/link': { robots: false },
 	},
 
 	runtimeConfig: {
@@ -264,5 +264,9 @@ ${packageJson.homepage}
 		name: blogConfig.title,
 		url: blogConfig.url,
 		defaultLocale: blogConfig.language,
+	},
+
+	sitemap: {
+		exclude: ['/link', '/subscriptions.opml'],
 	},
 })

@@ -80,7 +80,7 @@ export const collections = {
 		}),
 	}),
 	content: defineCollection({
-		source: { include: '**', exclude: ['projects/**', 'resume.md'] },
+		source: { include: '**', exclude: ['projects/**', 'resume.md', 'link.md'] },
 		type: 'page',
 		schema: articleSchema.extend({
 			sitemap: defineSitemapSchema({
