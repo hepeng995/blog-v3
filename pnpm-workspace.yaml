@@ -45,6 +45,7 @@ catalogs:
     '@zinkawaii/eslint-config-css': ^0.5.4
     cspell: ^10.3.6
     eslint: ^10.11.0
+    sharp: ^0.35.4
   ui:
     '@bikariya/image-viewer': ^0.0.8
     '@bikariya/modals': ^0.0.8

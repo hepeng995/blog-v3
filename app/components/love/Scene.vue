@@ -140,6 +140,7 @@ function retry() {
 .scene {
 	--wash: #84BEB0;
 
+	container-type: size;
 	position: relative;
 	height: clamp(15rem, 28vw, 19rem);
 	background: radial-gradient(ellipse at 50% 54%, var(--ld-bg-card), color-mix(in srgb, var(--wash) 17%, var(--ld-bg-card)));
@@ -158,7 +159,16 @@ function retry() {
 		height: 100%;
 		object-fit: contain;
 	}
-	.viewer { --progress-bar-height: 0px; }
+	/* Match the contained 4:3 preview, including on narrow cards. */
+	.viewer {
+		--progress-bar-height: 0px;
+
+		position: absolute;
+		inset: 0;
+		width: min(100%, 133.333333cqh);
+		height: min(100%, 75cqw);
+		margin: auto;
+	}
 	.cover {
 		background: transparent;
 		cursor: pointer;

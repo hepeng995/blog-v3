@@ -84,6 +84,7 @@
     "remark-math": "catalog:content",
     "remark-reading-time": "catalog:content",
     "rimraf": "catalog:util",
+    "sharp": "catalog:quality",
     "typescript": "catalog:framework",
     "unplugin-yaml": "catalog:framework",
     "unrun": "catalog:framework"
