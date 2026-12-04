@@ -171,6 +171,10 @@ pnpm init-project # 初始化项目配置，输入 confirm 确认
 pnpm new
 ```
 
+### 使用 R2 图片
+
+把公开图片上传到 Cloudflare R2 的 `blog-images` 存储桶。文章封面在 `image` 字段填写 `https://blog-images.048866.xyz/<对象键>`，正文图片也可使用同一地址。访问域名配置在 `blog.config.ts` 的 `image.r2BaseUrl`，Nuxt Image 读取它来允许优化该域名下的图片。
+
 ### 运行开发环境
 
 ```sh

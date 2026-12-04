@@ -9,7 +9,7 @@ if (!resume.value)
 	throw createError({ statusCode: 404, statusMessage: 'Resume not found' })
 
 useSeoMeta({
-	title: `${resume.value.title} · 个人简历`,
+	title: '个人简历',
 	description: resume.value.description,
 	ogType: 'profile',
 })
@@ -86,7 +86,7 @@ const { copy: copyEmail, copied: emailCopied } = useCopy(resume.value.email)
 			</div>
 		</div>
 
-		<ResumeAvatar :name="resume.title" />
+		<ResumeAvatar />
 	</header>
 
 	<ContentRenderer :value="resume" tag="article" class="resume-body article" />

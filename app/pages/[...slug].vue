@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const route = useRoute()
 const contentPath = useContentPath().value
+const { twikoo } = useAppConfig()
 
 const { data: post } = await useAsyncData(
 	`content:${contentPath}`,
@@ -50,7 +51,7 @@ else {
 
 	<PostFooter v-bind="post" />
 	<PostSurround />
-	<PostComment />
+	<PostComment v-if="twikoo.envId" />
 </template>
 
 <ZError

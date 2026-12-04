@@ -18,6 +18,11 @@ const appConfig = useAppConfig()
 		</div>
 	</nav>
 	<p v-html="appConfig.footer.copyright" />
+	<p v-if="appConfig.icpRegistration" class="icp-registration">
+		<UtilLink to="https://beian.miit.gov.cn/">
+			{{ appConfig.icpRegistration }}
+		</UtilLink>
+	</p>
 </footer>
 </template>
 
@@ -56,6 +61,10 @@ const appConfig = useAppConfig()
 
 	p {
 		margin: 0.5em;
+	}
+
+	.icp-registration {
+		text-align: center;
 	}
 }
 </style>

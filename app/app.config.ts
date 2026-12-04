@@ -77,7 +77,7 @@ export default defineAppConfig({
 				items: [
 					{ icon: 'tabler:brand-github', text: 'hepeng995', url: 'https://github.com/hepeng995' },
 					{ icon: 'ri:qq-line', text: 'QQ: 2051966720', url: 'https://wpa.qq.com/msgrd?v=3&uin=2051966720&site=qq&menu=yes' },
-					{ icon: 'tabler:mail', text: blogConfig.author.email, url: `mailto:${blogConfig.author.email}` },
+					...(blogConfig.author.email ? [{ icon: 'tabler:mail', text: blogConfig.author.email, url: `mailto:${blogConfig.author.email}` }] : []),
 				],
 			},
 			{
@@ -85,7 +85,7 @@ export default defineAppConfig({
 				items: [
 					{ icon: 'simple-icons:nuxt', text: `主题: ${pascalCase(name)} ${version}`, url: 'https://github.com/L33Z22L11/blog-v3' },
 					{ icon: 'tabler:color-swatch', text: '主题和组件文档', url: '/theme' },
-					{ icon: 'tabler:certificate', text: '陕ICP备2025082251号', url: 'https://beian.miit.gov.cn/' },
+					{ icon: 'tabler:writing', text: '原有文章来源：纸鹿本鹿', url: 'https://blog.zhilu.site/' },
 				],
 			},
 		] satisfies Nav,
@@ -93,7 +93,7 @@ export default defineAppConfig({
 
 	/** 左侧栏顶部 Logo */
 	header: {
-		logo: 'https://weavatar.com/avatar/47c0f2e82b76d9b10eb3023df9e02e4e3fdbeaf5b74b842063f207971e7fbe7b?s=160',
+		logo: blogConfig.author.avatar,
 		/** 展示标题文本，否则展示纯 Logo */
 		showTitle: true,
 		subtitle: blogConfig.subtitle,

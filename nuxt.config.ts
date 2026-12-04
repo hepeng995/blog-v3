@@ -29,7 +29,7 @@ export default defineNuxtConfig({
 			link: [
 				{ rel: 'icon', href: blogConfig.favicon },
 				{ rel: 'alternate', type: 'application/atom+xml', href: '/atom.xml' },
-				{ rel: 'preconnect', href: blogConfig.twikoo.preload },
+				...(blogConfig.twikoo.preload ? [{ rel: 'preconnect', href: blogConfig.twikoo.preload }] : []),
 				{ rel: 'stylesheet', href: 'https://s4.zstatic.net/npm/katex@0.16.47/dist/katex.min.css' },
 				// "InterVariable", "Inter"
 				{ rel: 'stylesheet', href: 'https://s4.zstatic.net/npm/inter-ui@4.1.1/inter-variable.css' },
@@ -87,7 +87,7 @@ export default defineNuxtConfig({
 		'/api/stats': { prerender: true, headers: { 'Content-Type': 'application/json' } },
 		'/atom.xml': { prerender: true, headers: { 'Content-Type': 'application/xml' } },
 		'/favicon.ico': { redirect: { to: blogConfig.favicon } },
-		'/link': { robots: false },
+		'/link': { prerender: false, robots: false },
 	},
 
 	runtimeConfig: {
@@ -230,6 +230,7 @@ ${packageJson.homepage}
 	image: {
 		// 尽量以这些密度点对点显示
 		densities: [1, 1.5, 2],
+		domains: [new URL(blogConfig.image.r2BaseUrl).hostname],
 		format: ['avif', 'webp'],
 		// Neylify 下 netlify 处理器无法显示站外图片，ipx 处理器无法显示站内图片，需彻底禁用
 		// https://github.com/nuxt/image/issues/1353
