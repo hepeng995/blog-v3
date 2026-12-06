@@ -36,7 +36,7 @@ async function readSilhouettes(file: string) {
 
 test('love journal idle loops keep the cover framing in every frame', async () => {
 	for (const entry of ['stroll', 'portrait', 'high-five']) {
-		const dir = `public/assets/love/${entry}`
+		const dir = `local/love/assets/${entry}`
 		const [cover] = await readSilhouettes(`${dir}/cover.webp`)
 		const frames = await readSilhouettes(`${dir}/idle.webp`)
 		assert.ok(cover && frames.length > 1, entry)
@@ -47,7 +47,7 @@ test('love journal idle loops keep the cover framing in every frame', async () =
 })
 
 test('both walkers have matching shoe widths and separate feet in the front view', async () => {
-	const { data, info: { width } } = await sharp('public/assets/love/stroll/cover.webp')
+	const { data, info: { width } } = await sharp('local/love/assets/stroll/cover.webp')
 		.extractChannel('alpha')
 		.raw()
 		.toBuffer({ resolveWithObject: true })

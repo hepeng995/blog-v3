@@ -17,6 +17,14 @@ function pluginPath(path: string) {
 
 // 此处配置无需修改
 export default defineNuxtConfig({
+	$development: {
+		nitro: {
+			publicAssets: [{ baseURL: '/assets/love', dir: resolve('local/love/assets') }],
+		},
+	},
+
+	ignore: env.NODE_ENV === 'development' ? [] : ['**/pages/love.vue', '**/components/love/**'],
+
 	app: {
 		head: {
 			meta: [
